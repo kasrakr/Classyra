@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/martian-mono/wdth.css";
+
+/* The Computational Atelier. Values: docs/UI_DESIGN_SYSTEM.md */
+:root {
+  color-scheme: light;
+  --canvas: #eceeea;
+  --surface: #f8f9f6;
+  --ink: #171c21;
+  --muted: #515c65;
+  --line: #76828c;
+  --hairline: #cdd2ce;
+  --signal: #b93815;
+  --on-signal: #ffffff;
+  --danger: #a30d45;
+  --success: #1f6b47;
+  --warning: #7a5200;
+  --chart-1: #1f5f99;
+  --chart-2: #b25e00;
+  --chart-3: #00795c;
+  --chart-4: #9c3d7a;
+  --chart-5: #5f6b2e;
+  --chart-6: #6a52b3;
+  --chart-7: #007c8f;
+  --chart-8: #8a4b32;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #12161a;
+  --surface: #1b2126;
+  --ink: #e6e9e4;
+  --muted: #a3afb8;
+  --line: #687781;
+  --hairline: #2c353c;
+  --signal: #ff7a52;
+  --on-signal: #1a0b06;
+  --danger: #ff7ba5;
+  --success: #6fd3a0;
+  --warning: #e8b84e;
+  --chart-1: #6fb1f0;
+  --chart-2: #f0a04b;
+  --chart-3: #4ccba4;
+  --chart-4: #e28ac0;
+  --chart-5: #b5c46a;
+  --chart-6: #b29df2;
+  --chart-7: #4fc7d9;
+  --chart-8: #d99a7c;
+}
+
+/* Tailwind names, including the shadcn ones so later components fit without edits. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-hairline: var(--hairline);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--signal);
+  --color-primary-foreground: var(--on-signal);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--canvas);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--canvas);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-border: var(--hairline);
+  --color-input: var(--line);
+  --color-ring: var(--signal);
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.9375rem;
+  --text-3xl: 2.4375rem;
+
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+@utility numeric {
+  font-family: var(--font-mono);
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}

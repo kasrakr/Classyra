@@ -1,0 +1,6 @@
+# NVIDIA GPU (CUDA 13.2) build of PyTorch. Needs a driver that reports CUDA 13.2 or higher in nvidia-smi.
+# pip install -c constraints-gpu.txt -e ".[dev]"
+-c constraints.txt
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.16.0+cu132
+torchvision==0.29.2+cu132

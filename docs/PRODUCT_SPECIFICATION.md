@@ -1,6 +1,6 @@
 # Classyra — Product Specification
 
-Status: Phase 0 blueprint. Nothing described here is implemented yet.
+Status: written as the phase 0 blueprint and kept as the statement of intent. What is built, what differs and what is missing is listed in [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md).
 
 ## 1. Goal
 A local-first workbench for classification: import a dataset, understand it, define the task and split, preprocess, train classical or deep models, evaluate, compare experiments, predict and export. Every result is traceable to the data, configuration, code and environment that produced it.

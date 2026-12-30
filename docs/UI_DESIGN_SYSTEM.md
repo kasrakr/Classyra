@@ -168,8 +168,10 @@ Checked on the listing pages in December 2026. Component source generally needs 
 |---|---|---|---|---|
 | [Mercury Upload](https://21st.dev/@support_596fe4b8/components/mercury-upload) (MIT) | Progress is physical; memorable at the one import moment | framer-motion | see below | Adopt, adapted |
 | [ReUI Data Grid Table](https://21st.dev/@sean0205/components/data-grid-table/expandable-row-table) (MIT) | Preview and run tables with sorting, pagination, expandable rows | @tanstack/react-table, @dnd-kit/*, lucide-react, class-variance-authority | drop drag-and-drop if unused, demo avatars and remote images; server pagination; dense, square | Evaluate Phase 2 |
-| [ReUI Stepper](https://21st.dev/@sean0205/components/stepper) (MIT) | Basis for the process rail | not listed | locked reasons, links, real states, compact form | Evaluate Phase 1 |
-| [Origin UI Stepper](https://21st.dev/@originui/components/stepper) (MIT) | Alternative rail / import stages | lucide-react, @radix-ui/react-icons | same | Compare with ReUI |
+| [ReUI Stepper](https://21st.dev/@sean0205/components/stepper) (MIT) | Basis for the process rail | not listed | locked reasons, links, real states, compact form | Not adopted: a plain list of links meets the need |
+| [Origin UI Stepper](https://21st.dev/@originui/components/stepper) (MIT) | Alternative rail / import stages | lucide-react, @radix-ui/react-icons | same | Not adopted in Phase 1 |
+| [Rail Panel Sidebar](https://21st.dev/@dhxwhy/components/rail-panel-sidebar) (MIT) | Navigation reference: a rail plus context, with the active section marked | lucide-react | borrowed `aria-current` and the single active marker only | Reviewed Phase 1; no code copied |
+| [Line Chart](https://21st.dev/@my/components/chart-line) (MIT) | Data-visualization reference: snapping crosshair with one tooltip for all series | 21st.dev registry install | use as Plotly unified hover; no scroll-draw animation (no entrance animations) | Reviewed Phase 1; apply Phase 6 |
 | Table, file tree, empty state categories | Schema browser, archive contents, first-run states | per component | to be chosen | Not yet selected |
 
 No dashboard template is used.
@@ -184,9 +186,44 @@ Target: `frontend/src/components/ui/mercury-upload.tsx`. Dependency: `framer-mot
 | Progress is simulated when `progress` is absent | Controlled only: `status`, `progress | null`, `stage`; no simulation |
 | "Uploaded" and check appear when progress reaches 1 | Success only when the backend confirms |
 | No error, retry or cancel state; progress can only rise | Add them; reset progress on retry |
-| Hidden input has no label or `accept` | Visually hidden labelled input with `accept`; keyboard focus on the trigger |
-| Render loop runs even when idle; GL resources not released; no context-loss handling | Run only while active; delete GL objects; fall back on context loss |
+| Hidden input has no `accept` | A real button opens the input, described by the accepted-file hint |
+| Render loop runs even when idle; no context-loss handling | Stop the loop when nothing moves; fall back on context loss |
 | Hard-coded dark colors and system font | Use theme tokens |
-| Single file | Keep; multi-file imports render a list |
+| Single file | Keep; folders are a separate, explained control beside it |
 
 Keep: the non-WebGL fallback and reduced-motion path (both to be tested).
+
+### Phase 1 notes
+The two Phase 1 references were read from their listing summaries; their source was not installed, so no
+21st.dev code or dependency is in the app. The components in `frontend/src/components/ui` follow the
+shadcn structure on Radix primitives and were written by hand because the shadcn registry was not reachable.
+Added dependencies: radix-ui, lucide-react, sonner, class-variance-authority, clsx, tailwind-merge, and the
+three Fontsource packages. Plotly.js and framer-motion are not installed yet.
+
+Not done yet: the command palette (⌘K), the color-vision check of the chart colors (no chart exists), and the
+right-hand inspector (nothing to inspect).
+
+### Phase 2 notes
+Mercury Upload is installed with the adaptation above (`mercury-upload.tsx`, shader in `mercury-shader.ts`).
+The fill follows bytes reported by `XMLHttpRequest`; server work shows the stage name and no percentage.
+The import wizard is a numbered six-step bar inside the process rail's Data step. Dataset pages are the Inspect step.
+The annotation inspector is a dialog. Data Grid and Stepper candidates were not needed.
+
+### Phase 3 notes
+Charts use a small Plotly wrapper (`components/charts/Plot.tsx`) colored from the design tokens. Each chart has a
+text label, and the values behind the main ones are also in tables. The pipeline editor is a numbered column in the
+style of the process rail. The color-vision check of the chart colors is still not done.
+
+### Phase 4 notes
+Model Studio is a numbered column (target, preprocessing, model, validation) beside a review panel that must pass
+before a run can start. Models are chosen from a list, not from cards. The run page shows state and log first,
+then test results, training-time results, the search table and a record of the configuration.
+
+### Phase 5 notes
+Neural network setup reuses the numbered column and review panel. The Training Center shows a grid of current
+values, then loss, metric and recent-batch charts that update in place, the log (which follows the newest line)
+and the list of runs. A state is shown only when the backend has reported it.
+
+### Phase 6 notes
+The evaluation workspace has a summary line, one central figure per tab, a row inspector and a context panel.
+Metrics are a ruled list, not cards. Chart series differ by dash or fill pattern as well as color.

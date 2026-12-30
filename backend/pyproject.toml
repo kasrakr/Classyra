@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "classyra"
+version = "0.5.0"
+description = "Local-first classification workbench"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic-settings",
+  "sqlalchemy>=2",
+  "alembic",
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "openpyxl",
+  "pillow",
+  "scipy",
+  "scikit-learn",
+  "joblib",
+  "reportlab",
+  "arabic-reshaper",
+  "python-bidi",
+  "xgboost",
+  "lightgbm",
+  "onnx",
+  "onnxruntime",
+  "skl2onnx",
+  "onnxmltools",
+  "torch",
+  "torchvision",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx2", "pypdf"]
+
+[tool.setuptools.packages.find]
+include = ["classyra*"]
+
+[tool.setuptools.package-data]
+classyra = ["db/migrations/script.py.mako", "fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

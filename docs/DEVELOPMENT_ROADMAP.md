@@ -6,39 +6,45 @@ Each phase is a working vertical slice and starts only when its prompt is given.
 |---|---|---|
 | 0 | Blueprint (these documents) | Reviewed by the owner |
 | 1 | Foundation: scaffold, config, SQLite + Alembic, security middleware, task runner + SSE, app shell, tokens, themes | A no-op test task runs, reports, cancels and survives refresh |
-| 2 | Import and explore tabular, image, text; Mercury uploader; versions and fingerprints | Three modalities import safely and preview |
-| 3 | Fashionpedia: setup, import, instances, crops | Imports from the inbox with IDs preserved; honest empty state |
-| 4 | Statistics, task definition, splits, preprocessing | Leakage tests pass, including grouped Fashionpedia splits |
-| 5 | Classical ML, Experiment Management, runs, artifacts | Train, cancel, re-run for three modalities |
-| 6 | Evaluation and comparison | Binary, multiclass, multilabel metrics with N/A rules |
-| 7 | Deep learning for three modalities | Runs share the same experiment and evaluation paths |
-| 8 | Prediction Studio and reports | Single and batch prediction with export |
-| 9 | Hardening and first release | Acceptance matrix green; setup guide verified on a clean machine |
+| 2 | Import and explore tabular, image, text and Fashionpedia; synthetic data; Mercury uploader; versions and fingerprints | All sources import safely and preview; Fashionpedia IDs preserved |
+| 3 | Statistical analysis, task definition, splits, leakage-safe preprocessing | Leakage tests pass, including grouped Fashionpedia splits |
+| 4 | Classical ML, Experiment Management, runs, artifacts | Train, cancel, re-run for three modalities |
+| 5 | Deep learning for three modalities | Runs share the same experiment and evaluation paths |
+| 6 | Evaluation, comparison and Prediction Studio | N/A rules; single and batch prediction with export |
+| 7 | Reports | Exportable reports |
+| 8 | Hardening and first release | Acceptance report written; setup guide verified on a clean machine |
+
+Fashionpedia import moved into phase 2; it still needs a check against the real download.
 
 Experiment tracking arrives with the first training phase, not after it.
 
-## Acceptance matrix
-Test IDs are planned, not written.
+Phases 1 to 8 have been carried out. Phases 5 and 6 swapped places when the phase 5 prompt asked for deep
+learning. Prediction Studio moved from phase 7 into phase 6. The open items are in
+[ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md): a setup check on Windows, a run on the real Fashionpedia download
+and the requirements marked partial below.
 
-| ID | Phase | Backend module | Screen | Verification |
-|---|---|---|---|---|
-| MH-01 | 1 | `main`, `config`, `db` | Shell, Settings | `test_health`, `test_loopback_default`, shell render test |
-| MH-02 | 2 | `data_io.tabular` | Dataset Import | `test_import_csv_parquet`, `test_reject_malformed` |
-| MH-03 | 2 | `data_io.image` | Dataset Import | `test_import_image_folder`, `test_import_manifest` |
-| MH-04 | 2 | `data_io.text` | Dataset Import | `test_import_text_encodings` |
-| MH-05 | 3 | `data_io.fashionpedia` | Fashionpedia setup | `test_ids_preserved`, `test_bbox_and_mask_crops`, `test_setup_states` |
-| MH-06 | 2 | `data_io.fingerprint` | Explorer | `test_fingerprint_stable_and_sensitive` |
-| MH-07 | 2, 4 | `services.analysis` | Explorer | `test_statistics_against_fixture` |
-| MH-08 | 4 | `domain.tasks` | Task & split | `test_task_validation` (3 types) |
-| MH-09 | 4 | `domain.splits` | Task & split | `test_split_seeded`, `test_groups_disjoint` |
-| MH-10 | 4 | `ml.preprocessing` | Prepare | `test_fit_uses_train_only` |
-| MH-11 | 4, 5 | `ml.preprocessing`, `ml.training` | Prepare | `test_resample_train_only` |
-| MH-12 | 5 | `ml.sklearn_models` | Model, Train | `test_train_classical[modality,task]` |
-| MH-13 | 7 | `ml.torch_models` | Model, Train | `test_train_deep[modality,task]` |
-| MH-14 | 1 | `tasks` | Train, Overview | `test_cancel`, `test_restart_marks_interrupted`, `test_sse_resume` |
-| MH-15 | 5 | `services.experiments` | Experiments | `test_run_snapshot_immutable`, `test_rerun_lineage` |
-| MH-16 | 6 | `ml.metrics` | Evaluate | `test_metrics_na`, `test_threshold_tuned_on_val` |
-| MH-17 | 6 | `services.compare` | Comparison | `test_incompatible_runs_flagged` |
-| MH-18 | 8 | `services.prediction` | Prediction Studio | `test_predict_matches_training_pipeline`, e2e export |
-| MH-19 | 1, 2 | `storage`, `data_io.archive_safety`, `api` | Dataset Import | `test_zip_slip`, `test_size_limits`, `test_bad_origin_rejected` |
-| MH-20 | 1, 9 | — | All | axe checks, keyboard e2e, reduced-motion test |
+## Acceptance matrix
+Tests are in `backend/tests/` unless marked. "UI" means `frontend/src/test/`; "smoke" means `backend/smoke.py`.
+
+| ID | State | Where | Checked by |
+|---|---|---|---|
+| MH-01 | Met | `main`, `config`, `db` | `test_health`, `test_loopback_default`, UI, smoke |
+| MH-02 | Met | `data_io.tabular` | `test_tabular_import_to_catalog`, `test_parquet_keeps_integers_lists_and_gaps` |
+| MH-03 | Met | `data_io.images` | `test_image_zip_and_folder`, `test_archive_safety`, `test_manifest.py` |
+| MH-04 | Met | `data_io.tabular` | `test_jsonl_json_and_errors`, `test_text_multilabel_and_xlsx` |
+| MH-05 | Met on fixtures; real download not tried | `data_io.fashionpedia` | `test_fashionpedia`, `test_masks`, smoke |
+| MH-06 | Met | `data_io.files` | `test_fingerprint_is_stable_and_sensitive` |
+| MH-07 | Met | `analysis`, `services.frames` | `test_tabular_statistics_come_from_training_rows_only` |
+| MH-08 | Met | `ml.problem` | `test_compatibility_is_explained_before_a_run_exists`, `test_mapping_single_multilabel_and_invalid` |
+| MH-09 | Met | `services.splits`, `prep.splits` | `test_stratified_split_keeps_proportions_and_is_seeded`, `test_groups_are_never_divided` |
+| MH-10 | Met | `prep` | `test_text_vocabulary_comes_from_training_rows_only`, `test_image_normalization_uses_training_images_only` |
+| MH-11 | Met | `ml.problem` | `test_losses_match_the_task_and_weights_come_from_training_counts` (resampling of training rows has no test of its own) |
+| MH-12 | Met | `services.training`, `ml.registry` | `test_training.py`, smoke |
+| MH-13 | Met on CPU; GPU not tried | `dl` | `test_deep.py`, smoke |
+| MH-14 | Met | `tasks` | `test_tasks.py`, UI, smoke |
+| MH-15 | Met | `services.tracking`, `services.rerun` | `test_experiments.py` |
+| MH-16 | Met | `ml.metrics`, `services.evaluation` | `test_evaluation.py`, UI |
+| MH-17 | Met | `api.v1.evaluation`, `services.evaluation` | `test_comparison_says_when_runs_are_not_comparable` |
+| MH-18 | Met | `services.prediction` | `test_binary_run_from_evaluation_to_exported_prediction`, smoke |
+| MH-19 | Met | `data_io.files`, `middleware`, `storage` | `test_archive_safety`, `test_unsafe_paths_refused`, `test_bad_origin_host_and_missing_header_rejected`, `test_upload_rules` |
+| MH-20 | Met for the checks run | frontend | UI keyboard tests; axe and reduced-motion checks were run by hand and are not part of the repository |

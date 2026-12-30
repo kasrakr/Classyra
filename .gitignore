@@ -1,0 +1,40 @@
+# Local data and generated output (anchored: source folders may share these names)
+/data/
+/artifacts/
+/reports/
+
+# Environment and dependencies
+.env
+.venv/
+venv/
+node_modules/
+
+# Build output and caches
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Databases, logs, model weights
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+*.safetensors
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
