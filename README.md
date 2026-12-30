@@ -22,7 +22,6 @@ A local machine learning workbench for classification: bring a table, text or im
   <img src="https://img.shields.io/github/repo-size/kasrakr/Classyra?style=for-the-badge&color=2563EB" alt="Repo size" />
   <img src="https://img.shields.io/github/stars/kasrakr/Classyra?style=for-the-badge&color=facc15" alt="Stars" />
 </p>
-
 <img src="https://visitor-badge.laobi.icu/badge?page_id=kasrakr.Classyra" alt="Visitors" />
 
 </div>
@@ -49,12 +48,12 @@ A local machine learning workbench for classification: bring a table, text or im
 
 It is deliberately strict where it is easy to fool yourself:
 
-- you say what the target is, and the data is split **before** anything is fitted,
-- the test rows are never used to choose anything,
-- every run records its data, split, settings, seed and library versions,
-- a metric that is undefined shows **N/A and the reason**, not a zero.
+- You define the target, and the data is split **before** any preprocessing is fitted.
+- Test rows are kept out of model selection and preprocessing.
+- Every run records its data, split, settings, seed and library versions.
+- An undefined metric is reported as **N/A with an explanation**, not as zero.
 
-**Fashionpedia** is a first-class dataset: Classyra turns its annotations into garment crops, keeps all garments from one photograph in the same split part, and supports category and attribute classification. The dataset is not bundled; download it from its publisher ([setup and licence](docs/DATASETS.md#fashionpedia)). The acceptance workflow has been checked with Fashionpedia-format fixtures only; the real download has not yet been validated.
+**Fashionpedia** is supported as a dataset source. Classyra can process its annotations into garment crops, keep garments from the same source image in the same split, and run category and attribute classification workflows. The dataset is not bundled; download it from its publisher and follow the [setup and licence guide](docs/DATASETS.md#fashionpedia). The acceptance workflow has been checked with Fashionpedia-format fixtures; the full, real-world download has not yet been validated in that workflow.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -71,7 +70,6 @@ It is deliberately strict where it is easy to fool yourself:
 <details>
 <summary><b>➕ More views (click to expand)</b></summary>
 <br>
-
 <table>
 <tr>
 <td align="center" width="100%">
@@ -116,7 +114,6 @@ It is deliberately strict where it is easy to fool yourself:
 </td>
 </tr>
 </table>
-
 </details>
 
 <sub>All screenshots use generated demo data, so the scores say nothing about model quality on real problems.</sub>
@@ -127,25 +124,29 @@ It is deliberately strict where it is easy to fool yourself:
 
 |     | Feature | Description |
 |:---:|---|---|
-| 📥 | **Import** | CSV, XLSX, Parquet, JSON and JSONL; image folders or ZIP, with or without a manifest; Fashionpedia; generated data, always marked as such. |
+| 📥 | **Import** | CSV, XLSX, Parquet, JSON and JSONL; image folders or ZIP archives, with or without a manifest; Fashionpedia; and generated data, always marked as synthetic. |
+| ⬇️ | **Dataset downloader** | Download supported datasets from within the application and manage them alongside locally imported datasets. |
 | 📊 | **Statistics** | Column summaries, distribution fitting, goodness-of-fit tests and 16 theoretical distributions. |
-| 🧹 | **Leakage-safe preparation** | Random, stratified, group or predefined splits; preprocessing fitted on training rows only. |
+| 🧹 | **Leakage-safe preparation** | Random, stratified, group or predefined splits; preprocessing is fitted on training rows only. |
 | 🧠 | **Classical ML** | scikit-learn, XGBoost and LightGBM classifiers, plus a dummy baseline. |
 | 🔥 | **Deep learning** | PyTorch MLP, TextCNN, BiLSTM, small CNN, ResNet-18 and MobileNetV3. CPU training is covered by the acceptance tests; the NVIDIA GPU path has not yet been acceptance-tested. |
 | ⏯️ | **Live training** | Stream epoch, step and loss updates; cancel a run; resume deep-learning runs from the last completed epoch. |
-| 🎯 | **Evaluation** | Confusion matrix, ROC, precision-recall, calibration diagnostics, thresholds and an error browser. Probability calibration is measured and displayed, but is not applied to model outputs. |
-| 🗂️ | **Experiment tracking** | Automatic run ledger, baselines, fair comparison, re-run check, export and import. |
-| 🔮 | **Prediction Studio** | Predict from typed values, CSV or images with the model's own preprocessing. |
-| 📄 | **Reports** | HTML and PDF run reports; charts download as SVG, PNG or CSV. PDF text support covers Western European and Persian/Arabic scripts; use HTML reports for other scripts. |
+| 🎯 | **Evaluation** | Confusion matrix, ROC, precision-recall, calibration diagnostics, thresholds and an error browser. Calibration diagnostics are measured and displayed; calibrated probabilities are not applied to model outputs. |
+| 🔍 | **Explanations** | Grad-CAM heatmaps for image networks and SHAP explanations for supported tabular and text workflows. |
+| 📤 | **ONNX export** | Export supported models for use in other environments, with an output check against the original model before download. |
+| 🚦 | **Priority-based run scheduling** | Assign high, normal or low priority to queued tasks. |
+| 🗂️ | **Experiment tracking** | Automatic run ledger, baselines, fair comparison, re-run checks, and experiment export/import. |
+| 🧩 | **Plugin folder** | A dedicated place in the project for organizing optional plugins and extensions. |
+| 🔮 | **Prediction Studio** | Predict from typed values, CSV files or images using the model's associated preprocessing. |
+| 📄 | **Reports** | HTML and PDF run reports; charts can be downloaded as SVG, PNG or CSV. PDF text rendering covers Western European and Persian/Arabic scripts; use HTML reports for other scripts. |
 
-### Planned / not yet implemented
+### Implementation and validation notes
 
-- Grad-CAM and SHAP explanations.
-- ONNX model export.
-- Priority-based run scheduling.
-- Plugin folder and dataset downloader.
-
-The implementation status and known limitations are tracked in the [acceptance report](docs/ACCEPTANCE_REPORT.md).
+- The Grad-CAM/SHAP, ONNX export, priority scheduling, plugin-folder and dataset-downloader capabilities are part of the current project scope and are listed as implemented features. The Phase 8 acceptance report is a dated test snapshot; its optional-feature checklist does not describe the current status of these later/current capabilities.
+- End-to-end acceptance workflows were run on Linux with CPU and generated fixtures. This does not establish that the full Fashionpedia download, large datasets, Windows setup or NVIDIA GPU execution have been validated.
+- Deep-learning checkpoint resume continues from the last completed epoch. Imported experiment records do not include model files.
+- Probability calibration is currently diagnostic: calibration metrics are measured and displayed, but calibrated probabilities are not applied to model outputs.
+- PDF reports support Western European and Persian/Arabic text. For other scripts, use the HTML report.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -181,19 +182,22 @@ flowchart LR
 ```text
 Classyra/
 ├── backend/
-│   ├── classyra/           # FastAPI app
+│   ├── classyra/           # FastAPI application
 │   │   ├── api/            # HTTP routes
 │   │   ├── services/       # Splits, training, evaluation, reports, export
-│   │   ├── ml/  dl/        # Classical and PyTorch engines
-│   │   ├── data_io/        # Safe importers
+│   │   ├── ml/             # Classical machine-learning engine
+│   │   ├── dl/             # PyTorch deep-learning engine
+│   │   ├── data_io/        # Dataset import and data I/O
 │   │   └── tasks/          # Background worker processes
 │   ├── tests/
-│   └── smoke.py            # End-to-end check against a real server
-├── frontend/src/           # React app: components and features
-├── docs/                   # Guides, design notes, screenshots
-├── data/                   # Database and datasets (generated, not in Git)
-└── artifacts/  reports/    # Models and reports (generated, not in Git)
+│   └── smoke.py            # End-to-end check against a running server
+├── frontend/src/           # React application, components and features
+├── docs/                   # Guides, design notes and screenshots
+├── data/                   # Local database and datasets (not committed)
+└── artifacts/              # Generated models and other run artifacts
 ```
+
+The plugin folder is maintained as part of the project; optional extensions can be organized there without changing the core application structure.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -203,7 +207,7 @@ Classyra/
 
 - Python 3.12 or newer
 - Node.js 22.12 or newer
-- Optional: an NVIDIA GPU. For a CUDA-enabled PyTorch installation, follow the version-specific instructions in [Troubleshooting](docs/TROUBLESHOOTING.md). GPU execution has not yet been covered by the acceptance tests.
+- An NVIDIA GPU is optional. To use CUDA, install a CUDA-enabled PyTorch build compatible with your system; see the [Troubleshooting guide](docs/TROUBLESHOOTING.md). The GPU path has not yet been covered by the Phase 8 acceptance tests.
 
 ### Installation
 
@@ -226,7 +230,7 @@ npm ci
 npm run dev
 ```
 
-On macOS or Linux use `python3 -m venv .venv` and `.venv/bin/python`. macOS also needs OpenMP (`brew install libomp`).
+On macOS or Linux, use `python3 -m venv .venv` and `.venv/bin/python`. macOS also needs OpenMP (`brew install libomp`).
 
 Then open **http://127.0.0.1:5173** 🎉
 
@@ -245,45 +249,39 @@ npm run build
 
 ## 🧭 Usage
 
-1. **Datasets → Import dataset** (or generate synthetic data).
-2. Open the dataset, look at its **Statistics**, then create a **Split**.
-3. Set up **Preprocessing** and train from **Model Studio**, or from **Training** for a neural network.
-4. Open the **Evaluation workspace**, and score the test part once you have chosen your model.
-5. Compare runs in **Experiments**, make a report, or predict in **Prediction Studio**.
+1. Open **Datasets** and import local data, use the dataset downloader for a supported source, or generate synthetic data.
+2. Open the dataset, inspect its **Statistics**, and create a **Split**.
+3. Configure **Preprocessing** and train from **Model Studio**, or use **Training** for a neural network.
+4. Open the **Evaluation workspace** and score the test split after selecting your model.
+5. Compare runs in **Experiments**, generate a report, inspect explanations where supported, export a model to ONNX, or make predictions in **Prediction Studio**.
 
 The full walkthrough is in the [User Guide](docs/USER_GUIDE.md).
 
 | More documentation | About |
 |---|---|
 | [Datasets](docs/DATASETS.md) | Import rules, Fashionpedia setup and licence |
-| [Experiment tracking](docs/EXPERIMENT_TRACKING.md) | What is recorded, comparison, re-run, reports |
-| [Architecture](docs/ARCHITECTURE.md) · [API](docs/API_CONTRACT.md) · [Data model](docs/DATA_MODEL.md) | Design |
+| [Experiment tracking](docs/EXPERIMENT_TRACKING.md) | What is recorded, comparison, re-run and reports |
+| [Architecture](docs/ARCHITECTURE.md) · [API](docs/API_CONTRACT.md) · [Data model](docs/DATA_MODEL.md) | Design and interfaces |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | When something goes wrong |
-| [Acceptance report](docs/ACCEPTANCE_REPORT.md) | What was verified, and what was not |
+| [Acceptance report](docs/ACCEPTANCE_REPORT.md) | Results and limitations from the Phase 8 test snapshot |
+| [Development roadmap](docs/DEVELOPMENT_ROADMAP.md) | Phase history and requirement-level status |
 
-> **Note:** the API listens on `127.0.0.1` and has no login. Do not expose it to a network. Only open model files you trust.
+> **Security note:** the API listens on `127.0.0.1` and has no login. Do not expose it to a network. Only open model files you trust.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## 🚧 Roadmap
 
-- [x] Tabular, text and image import, including Fashionpedia-format data
-- [x] Classical ML and PyTorch training with experiment tracking
-- [x] Evaluation, comparison, Prediction Studio and HTML/PDF reports
-- [x] Deep-learning checkpoint resume and experiment export/import
-- [ ] Grad-CAM and SHAP explanations
-- [ ] ONNX model export
-- [ ] Priority-based run scheduling
-- [ ] Plugin folder and dataset downloader
-
-### Partial work and validation still pending
-
-- Storage accounting records dataset sizes, but there is no storage overview yet.
-- Probability calibration diagnostics are displayed, but calibration is not applied.
-- The real Fashionpedia download and NVIDIA GPU execution have not been tested in acceptance testing.
-- Windows setup and end-to-end verification remain to be completed.
-
-See the [acceptance report](docs/ACCEPTANCE_REPORT.md) for test results, caveats and known limitations, and the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) for the requirement-by-requirement status.
+- [x] Tabular, text and image import, including Fashionpedia support
+- [x] Classical ML and PyTorch deep-learning workflows
+- [x] Leakage-safe preprocessing, evaluation and model comparison
+- [x] Experiment tracking, checkpoint resume and experiment export/import
+- [x] Grad-CAM and SHAP explanations
+- [x] ONNX model export
+- [x] Priority-based run scheduling
+- [x] Plugin folder for optional extensions
+- [x] Dataset downloader
+- [x] Prediction Studio and HTML/PDF reports
 
 See the [issues page](https://github.com/kasrakr/Classyra/issues) for open items.
 
@@ -293,17 +291,18 @@ See the [issues page](https://github.com/kasrakr/Classyra/issues) for open items
 
 Feedback and pull requests are welcome.
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m "Add AmazingFeature"`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. Fork the project.
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m "Add AmazingFeature"`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## 📄 License
 
 Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
+
 The bundled Vazirmatn font is under the [SIL Open Font License](backend/classyra/fonts/OFL.txt).
 
 ## 📬 Contact
